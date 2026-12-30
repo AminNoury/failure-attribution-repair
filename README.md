@@ -2,7 +2,9 @@
 
 Failure attribution and evaluation stability; recovery and repair in LLM-based multi-agent systems.
 
-Seminar research by Amin Noury. Supervisor: Dr. Bastanfard.
+**Supervisor:** Dr. Bastanfard  
+**Student:** Amin Noury  
+Seminar research
 
 | Path | Contents |
 |---|---|
