@@ -1,0 +1,55 @@
+{
+  "tasks": 15,
+  "continuations": 60,
+  "saved_call_records": 293,
+  "recorded_models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "totals": {
+    "self": {
+      "control": 14,
+      "guided": 15
+    },
+    "handoff": {
+      "control": 11,
+      "guided": 15
+    }
+  },
+  "nonzero_difference_tasks": {
+    "6": 1,
+    "7": 1,
+    "8": 1
+  },
+  "difference_of_benefits_percentage_points": 20.0,
+  "failed_reviews": [
+    {
+      "task": 6,
+      "arm": "handoff",
+      "condition": "control"
+    },
+    {
+      "task": 7,
+      "arm": "handoff",
+      "condition": "control"
+    },
+    {
+      "task": 8,
+      "arm": "handoff",
+      "condition": "control"
+    },
+    {
+      "task": 13,
+      "arm": "self",
+      "condition": "control"
+    },
+    {
+      "task": 13,
+      "arm": "handoff",
+      "condition": "control"
+    }
+  ],
+  "hashes": {
+    "cods/Repair/gap_a/runs/pilot/calls.jsonl": "de8a5526eacb92e143fd0258cb24c8ac3217ce783b3a8f4adaff3e8cd7dc7737",
+    "cods/Repair/gap_a/runs/pilot/results.json": "0743be9353be51275f6c57c68137b910f7eacd0e0eef84986445cb3ca9c989c7"
+  }
+}

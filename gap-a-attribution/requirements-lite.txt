@@ -1,0 +1,6 @@
+python-dotenv
+tqdm
+openai
+google-genai
+httpx[socks]
+pytest

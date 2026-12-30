@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.key
+*.pem
+*.jsonl
+*.zip
+.cache/
+runs/
+outputs/
+gap-a-attribution/Who&When/
+gap-a-attribution/Automated_FA/exp_*/data/
