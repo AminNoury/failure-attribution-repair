@@ -1,24 +1,25 @@
 # Failure attribution and repair in LLM-based multi-agent systems
 
-انتساب شکست و پایداری ارزیابی؛ بازیابی و ترمیم در سامانه‌های چندعاملی مبتنی بر مدل زبانی
-پژوهش سمینار، امین نوری. استاد راهنما: دکتر باستان‌فرد.
+Failure attribution and evaluation stability; recovery and repair in LLM-based multi-agent systems.
 
-| مسیر | کاربرد |
+Seminar research by Amin Noury. Supervisor: Dr. Bastanfard.
+
+| Path | Contents |
 |---|---|
-| `gap-a-attribution/Automated_FA/` | پرسش الف: اجرای تشخیص عامل و آزمایش‌های ورودی |
-| `gap-b-repair/` | پرسش ب: پایلوت ترمیم (`pilot/`) و آزمایش سیم‌کشی با AG2 |
-| `recount/` | بازشماری خروجی‌های ذخیره‌شده، بدون تماس با مدل |
-| `figures/`، `data/` | نمودارهای پروپوزال و نتایج مشتق‌شده |
+| `gap-a-attribution/Automated_FA/` | Question A: agent-level failure attribution and input experiments |
+| `gap-b-repair/` | Question B: repair pilot (`pilot/`) and AG2 wiring checks |
+| `recount/` | Recounts of saved outputs, without model calls |
+| `figures/`, `data/` | Proposal figures and derived results |
 
-## دامنه
+## Scope
 
-گزارش‌های خام، خروجی مدل‌ها، کش و رکورد تماس‌ها در این مخزن نیست. کلید API را در فایل `.env` بگذارید؛ این فایل commit نمی‌شود.
+Raw traces, model outputs, caches and call records are not included. Put API keys in a `.env` file; it is ignored by git.
 
-`Automated_FA` بر پایهٔ مخزن [Agents_Failure_Attribution](https://github.com/ag2ai/Agents_Failure_Attribution) است. فایل‌های `evaluate.py`، `test_evaluate.py`، `Lib/utils.py` و `Lib/local_model.py` بدون تغییر از آن آمده‌اند، `inference.py` تغییر کرده و بقیه برای این پژوهش نوشته شده است. مجوز MIT آن در `gap-a-attribution/LICENSE` است.
+`Automated_FA` builds on [Agents_Failure_Attribution](https://github.com/ag2ai/Agents_Failure_Attribution). `evaluate.py`, `test_evaluate.py`, `Lib/utils.py` and `Lib/local_model.py` are unchanged from that repository, `inference.py` is modified, and the remaining files were written for this research. The upstream MIT license is in `gap-a-attribution/LICENSE`.
 
-## پرسش الف
+## Question A: failure attribution
 
-گزارش‌های Who&When را از مخزن اصلی در `gap-a-attribution/Who&When/` قرار دهید.
+Place the Who&When traces from the upstream repository in `gap-a-attribution/Who&When/`.
 
     cd gap-a-attribution
     pip install -r requirements-lite.txt
@@ -26,26 +27,26 @@
     python exp_identity/perturb.py "../Who&When/Hand-Crafted" exp_identity/data
     python exp_identity/run_identity.py --dry-run
 
-بقیهٔ دستورها در توضیح ابتدای هر فایل آمده است. `run_ablation.py` و `data_tables.py` به فایل `hand_crafted_content_filter_scan.csv` هم نیاز دارند که فعلاً در مخزن نیست. بعضی آزمایش‌ها به بسته‌های دیگری مثل `scipy` و `google-genai` نیاز دارند.
+The other commands are described at the top of each file. Some experiments need extra packages such as `scipy` or `google-genai`. `run_ablation.py` and `data_tables.py` also need `hand_crafted_content_filter_scan.csv`, which is not in this repository yet.
 
-## پرسش ب
+## Question B: repair
 
     pip install -r gap-b-repair/requirements.txt
     cd gap-b-repair/pilot
-    python test_handoff.py                 # بدون API
-    python handoff.py --mock --tasks 3     # بدون API
+    python test_handoff.py                 # no API calls
+    python handoff.py --mock --tasks 3     # no API calls
 
-## نمودارها و بازشماری
+## Figures and recounts
 
     pip install -r requirements.txt
     python figures/plot.py --font-dir PATH_TO_VAZIRMATN_TTF
     python recount/recount_inputs.py --workspace WORKSPACE --output inputs.json
 
-اسکریپت‌های `recount/` ساختار پوشه‌های فضای کاری اصلی پژوهش (`cods/...`) را انتظار دارند.
+The scripts in `recount/` expect the folder layout of the original research workspace (`cods/...`).
 
-## منابع داده و مجوز
+## Data sources and licenses
 
 - [Who&When](https://github.com/ag2ai/Agents_Failure_Attribution): MIT.
-- [MP-Bench](https://github.com/yeonjun-in/multi-agent-eval-bench): Adobe Research License؛ مشتقات آن در `data/reference_sensitivity.json` فقط برای پژوهش غیرتجاری است.
+- [MP-Bench](https://github.com/yeonjun-in/multi-agent-eval-bench): Adobe Research License. Values derived from it in `data/reference_sensitivity.json` are for non-commercial research only.
 
-متن مجوزها در `data/licenses/` آمده است. برای کدهای این مخزن هنوز مجوزی انتخاب نشده است.
+License texts are in `data/licenses/`. No license has been chosen yet for the code in this repository.
